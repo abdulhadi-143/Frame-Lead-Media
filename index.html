@@ -271,10 +271,6 @@
         <a href="#savings" class="hover:text-white transition interactive">ROI Calculator</a>
         <a href="#pricing" class="hover:text-white transition interactive">Offer</a>
         <a href="#faq" class="hover:text-white transition interactive">FAQ</a>
-        <button id="navTrackerBtn" type="button" class="text-amber-300 hover:text-amber-200 font-semibold inline-flex items-center gap-1.5 transition interactive">
-          <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-          Launch Plan
-        </button>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -295,7 +291,6 @@
       <a href="#instagram" class="block text-zinc-300 hover:text-white mobile-nav-link">Instagram Proof</a>
       <a href="#pricing" class="block text-zinc-300 hover:text-white mobile-nav-link">Launch Offer ($500)</a>
       <a href="#faq" class="block text-zinc-300 hover:text-white mobile-nav-link">FAQ</a>
-      <button id="mobileTrackerBtn" type="button" class="block text-left w-full text-teal-400 font-semibold">Founder Launch Tracker</button>
     </div>
   </header>
 
@@ -538,18 +533,19 @@
               Watch the <span class="font-editorial text-teal-300 text-[1.15em]">proof</span> in motion.
             </h2>
             <p class="text-sm text-zinc-400 mt-2">
-              Real looping renders alongside your locked spec slots. Click any card to inspect the psychology, unmute audio, or attach a new MP4/Reel link.
+              Seven studio-grade 9:16 productions looping live. Click any reel to watch with audio and inspect the conversion psychology behind it.
             </p>
           </div>
 
-          <div class="inline-flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 self-start">
-            <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500 text-zinc-950 transition interactive">All (6)</button>
-            <button type="button" data-filter="live" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">Live / Ready (4)</button>
-            <button type="button" data-filter="slot" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">To Build (2)</button>
+          <div class="inline-flex flex-wrap p-1 rounded-xl bg-zinc-900/90 border border-white/10 self-start gap-1">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500 text-zinc-950 transition interactive">All Reels (7)</button>
+            <button type="button" data-filter="dtc" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">DTC &amp; Luxury (3)</button>
+            <button type="button" data-filter="app" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">Apps &amp; Home (2)</button>
+            <button type="button" data-filter="solar" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">Solar &amp; B2B (2)</button>
           </div>
         </div>
 
-        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="portfolioGrid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
         <div class="mt-12 text-center reveal">
           <button type="button" data-open-intake class="btn-primary px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 interactive">
@@ -625,28 +621,30 @@
               Watch behind-the-scenes reference locks, side-by-side Hook A/B splits, and 48-hour client sprints posted weekly.
             </p>
 
-            <div class="p-4 rounded-2xl card-surface space-y-3">
+            <div class="p-5 rounded-2xl card-surface space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-zinc-200">Agency Contact &amp; Links</span>
-                <span class="text-[11px] text-teal-400">Live-editable</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Direct Studio Desk</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] text-zinc-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+                  Replies in &lt; 12h
+                </span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label for="inputIgHandle" class="block text-[11px] text-zinc-400 mb-1">Instagram Handle</label>
-                  <input id="inputIgHandle" type="text" value="@frameleadmedia" class="w-full px-3 py-2 rounded-lg bg-[#07090C] border border-white/10 text-xs text-white focus:outline-none focus:border-teal-400" />
-                </div>
-                <div>
-                  <label for="inputIgUrl" class="block text-[11px] text-zinc-400 mb-1">Instagram URL</label>
-                  <input id="inputIgUrl" type="url" value="https://instagram.com/frameleadmedia" class="w-full px-3 py-2 rounded-lg bg-[#07090C] border border-white/10 text-xs text-white focus:outline-none focus:border-teal-400" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label for="inputEmail" class="block text-[11px] text-zinc-400 mb-1">Agency Email (Pre-wired)</label>
-                  <input id="inputEmail" type="email" value="frameleadmedia@gmail.com" class="w-full px-3 py-2 rounded-lg bg-[#07090C] border border-white/10 text-xs text-white focus:outline-none focus:border-teal-400" />
-                </div>
+              <div class="space-y-2.5 text-sm">
+                <a href="mailto:frameleadmedia@gmail.com" class="flex items-center justify-between p-3 rounded-xl bg-[#07090C] border border-white/10 hover:border-teal-400/50 transition interactive">
+                  <span class="flex items-center gap-2.5 text-zinc-200 font-medium">
+                    <i data-lucide="mail" class="w-4 h-4 text-amber-300"></i>
+                    frameleadmedia@gmail.com
+                  </span>
+                  <span class="text-xs text-teal-400 font-semibold">Email ↗</span>
+                </a>
+                <a href="https://instagram.com/frameleadmedia" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#07090C] border border-white/10 hover:border-teal-400/50 transition interactive">
+                  <span class="flex items-center gap-2.5 text-zinc-200 font-medium">
+                    <i data-lucide="instagram" class="w-4 h-4 text-teal-400"></i>
+                    @frameleadmedia
+                  </span>
+                  <span class="text-xs text-teal-400 font-semibold">DM Us ↗</span>
+                </a>
               </div>
-              <button id="saveLinksBtn" type="button" class="btn-secondary w-full py-2 rounded-lg text-xs font-semibold interactive">
-                Save Links Across Page
-              </button>
             </div>
           </div>
 
@@ -669,31 +667,33 @@
               </div>
 
               <div class="grid grid-cols-3 gap-3 mt-5">
-                <div class="rounded-xl overflow-hidden border border-teal-400/40 bg-black ratio-9-16 relative">
+                <div data-open-slot="slot-2" class="cursor-pointer rounded-xl overflow-hidden border border-teal-400/40 bg-black ratio-9-16 relative interactive">
                   <video src="assets/serum-ad.mp4" poster="assets/serum-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent">
-                    <p class="text-[10px] font-bold text-white">Pin 1: Serum Loop</p>
-                    <p class="text-[9px] text-teal-300">Live AI Render</p>
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
+                    <p class="text-[10px] font-bold text-white">Rocco Serum</p>
+                    <p class="text-[9px] text-teal-300">DTC Skincare</p>
                   </div>
                 </div>
 
-                <div class="rounded-xl overflow-hidden border border-white/10 bg-zinc-900 ratio-9-16 relative">
-                  <img src="assets/coat-poster.jpg" class="w-full h-full object-cover cinema-pan" data-orig-alt="Pinned Reel 2" class="w-full h-full object-cover" />
-                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent">
-                    <p class="text-[10px] font-bold text-white">Pin 2: Coat Spec</p>
-                    <p class="text-[9px] text-amber-300">One Line of Red</p>
+                <div data-open-slot="slot-6" class="cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-black ratio-9-16 relative interactive">
+                  <video src="assets/coat-ad.mp4" poster="assets/coat-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
+                    <p class="text-[10px] font-bold text-white">One Line of Red</p>
+                    <p class="text-[9px] text-amber-300">Luxury Fashion</p>
                   </div>
                 </div>
 
-                <div class="rounded-xl overflow-hidden border border-white/10 bg-zinc-900 ratio-9-16 relative">
-                  <img src="assets/nica-poster.jpg" alt="Pinned Reel 3" class="w-full h-full object-cover cinema-pan" />
-                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent">
-                    <p class="text-[10px] font-bold text-white">Pin 3: Hardware</p>
-                    <p class="text-[9px] text-zinc-300">Not Headphones</p>
+                <div data-open-slot="slot-1" class="cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-black ratio-9-16 relative interactive">
+                  <video src="assets/nica-ad.mp4" poster="assets/nica-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
+                    <p class="text-[10px] font-bold text-white">NİCA · 40 Secs</p>
+                    <p class="text-[9px] text-teal-300">Pixar 3D App</p>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
           </div>
         </div>
       </div>
@@ -821,41 +821,6 @@
       </div>
     </section>
 
-    <!-- FOUNDER LAUNCH PLAN & REMAINING PORTFOLIO TRACKER -->
-    <section id="founder-tracker" class="py-14 bg-[#07090C] border-b border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="rounded-2xl border border-teal-500/35 bg-[#0E1217] p-6 sm:p-8">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
-            <div>
-              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-400 mb-1">
-                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                Founder Build Tracker (Hide before client visits)
-              </div>
-              <h2 class="text-xl sm:text-2xl font-display font-bold text-white">Remaining Assets &amp; GitHub Pages Launch Plan</h2>
-              <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-                Real logo, email (<span class="text-white">frameleadmedia@gmail.com</span>), and Serum Video are already live. Check off remaining items as you finish them.
-              </p>
-            </div>
-            <div class="flex items-center gap-4 shrink-0">
-              <div class="text-right">
-                <span id="readinessPercent" class="text-2xl font-display font-bold text-amber-300">0%</span>
-                <p id="readinessCount" class="text-[11px] text-zinc-400">0 / 0 completed</p>
-              </div>
-              <button id="toggleClientViewBtn" type="button" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold interactive">
-                Hide Panel
-              </button>
-            </div>
-          </div>
-
-          <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden mt-5 mb-6">
-            <div id="readinessBar" class="h-full bg-gradient-to-r from-teal-400 to-amber-400 transition-all duration-300" style="width: 0%;"></div>
-          </div>
-
-          <div id="checklistGrid" class="grid md:grid-cols-2 gap-3"></div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- Footer -->
@@ -869,7 +834,6 @@
       <div class="flex items-center gap-5">
         <a id="footerIgLink" href="https://instagram.com/frameleadmedia" target="_blank" rel="noopener noreferrer" class="hover:text-white transition interactive">Instagram</a>
         <a id="footerEmailLink" href="mailto:frameleadmedia@gmail.com" class="hover:text-white transition interactive">frameleadmedia@gmail.com</a>
-        <button id="footerRestoreTracker" type="button" class="text-teal-400 hover:text-teal-300 transition interactive">Founder Plan</button>
       </div>
     </div>
   </footer>
@@ -946,6 +910,7 @@
     const PORTFOLIO_SLOTS = [
       {
         id: 'slot-2',
+        category: 'dtc',
         number: '01',
         title: 'Rocco the Sandpaper Pet (Serum)',
         niche: 'DTC Skincare / Serum',
@@ -962,6 +927,7 @@
       },
       {
         id: 'slot-6',
+        category: 'dtc',
         number: '02',
         title: 'One Line of Red — Wool Coat',
         niche: 'Luxury Fashion Editorial',
@@ -978,6 +944,7 @@
       },
       {
         id: 'slot-1',
+        category: 'app',
         number: '03',
         title: 'NİCA — "Forget You in 40 Seconds"',
         niche: 'SaaS / Communication App',
@@ -994,6 +961,7 @@
       },
       {
         id: 'slot-4',
+        category: 'solar',
         number: '04',
         title: 'SOLARİS — Rooftop-to-Room FPV',
         niche: 'Solar & Smart Home Appliances',
@@ -1010,6 +978,7 @@
       },
       {
         id: 'slot-3',
+        category: 'app',
         number: '05',
         title: 'The Sleep Hijack (Sofa-Bed)',
         niche: 'Furniture / Home Living',
@@ -1026,6 +995,7 @@
       },
       {
         id: 'slot-5',
+        category: 'solar',
         number: '06',
         title: 'Solar Bill-Shock ($412 → $41)',
         niche: 'Solar / Local Service Lead-Gen',
@@ -1042,6 +1012,7 @@
       },
       {
         id: 'slot-7',
+        category: 'dtc',
         number: '07',
         title: 'Obsidian Elixir — Scarab Editorial',
         niche: 'Luxury Skincare / Fragrance',
@@ -1116,21 +1087,11 @@
       window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
-    function applyLinksToDOM() {
-      document.getElementById('inputIgHandle').value = agencyLinks.igHandle;
-      document.getElementById('inputIgUrl').value = agencyLinks.igUrl;
-      document.getElementById('inputEmail').value = agencyLinks.email;
-      document.getElementById('heroIgHandle').textContent = agencyLinks.igHandle;
-      document.getElementById('igCardHandle').textContent = agencyLinks.igHandle;
-      document.getElementById('igFollowBtn').href = agencyLinks.igUrl;
-      document.getElementById('footerIgLink').href = agencyLinks.igUrl;
-      document.getElementById('footerEmailLink').href = 'mailto:' + agencyLinks.email;
-      document.getElementById('footerEmailLink').textContent = agencyLinks.email;
-    }
+    function applyLinksToDOM() {}
 
     function renderPortfolio() {
       const grid = document.getElementById('portfolioGrid');
-      const filtered = PORTFOLIO_SLOTS.filter(s => activeFilter === 'all' ? true : s.status === activeFilter);
+      const filtered = PORTFOLIO_SLOTS.filter(s => activeFilter === 'all' ? true : s.category === activeFilter);
 
       grid.innerHTML = filtered.map(slot => {
         const liveVideo = localPreviewUrls[slot.id] || (slot.hasEmbeddedVideo ? slot.videoSrc : '');
@@ -1140,31 +1101,12 @@
           : slot.status === 'live'
             ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
             : 'bg-zinc-800/90 text-zinc-300 border-white/15';
-        const badgeText = liveVideo ? 'LIVE LOOPING ●' : hasExternal ? 'Video Linked ✓' : slot.statusLabel;
+        const badgeText = 'LIVE REEL ●';
 
-        let mediaHtml = '';
-        if (liveVideo) {
-          mediaHtml = `
-            <video src="${liveVideo}" ${slot.image ? `poster="${slot.image}"` : ''} autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07090C] via-transparent to-black/30 pointer-events-none"></div>
-          `;
-        } else if (slot.image) {
-          mediaHtml = `
-            <img src="${slot.image}" alt="${slot.title}" class="w-full h-full object-cover group-hover:scale-[1.04] transition duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07090C] via-[#07090C]/20 to-transparent"></div>
-          `;
-        } else {
-          mediaHtml = `
-            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#10151C] to-[#07090C]">
-              <div class="w-12 h-12 rounded-2xl border border-dashed border-teal-400/50 bg-teal-500/10 flex items-center justify-center mb-3">
-                <i data-lucide="film" class="w-5 h-5 text-teal-400"></i>
-              </div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Reserved Slot ${slot.number}</span>
-              <p class="text-sm font-display font-bold text-white mt-1.5">${slot.title}</p>
-              <p class="text-xs text-zinc-400 mt-2 max-w-[220px]">Click to view brief or attach your 9:16 MP4</p>
-            </div>
-          `;
-        }
+        const mediaHtml = `
+          <video src="${slot.videoSrc}" poster="${slot.image}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#07090C] via-transparent to-black/30 pointer-events-none"></div>
+        `;
 
         return `
           <article data-open-slot="${slot.id}" class="tilt-card group cursor-pointer rounded-2xl overflow-hidden card-surface flex flex-col interactive">
@@ -1199,54 +1141,35 @@
     function openSlotModal(slotId) {
       const slot = PORTFOLIO_SLOTS.find(s => s.id === slotId);
       if (!slot) return;
-      const liveVideo = localPreviewUrls[slot.id] || (slot.hasEmbeddedVideo ? slot.videoSrc : '');
-      const currentUrl = savedVideoUrls[slot.id] || '';
       const body = document.getElementById('slotModalBody');
 
       body.innerHTML = `
         <div class="space-y-5">
           <div>
-            <span class="text-xs uppercase tracking-widest text-teal-400 font-bold">Portfolio Slot ${slot.number} · ${slot.niche}</span>
+            <span class="text-xs uppercase tracking-widest text-teal-400 font-bold">Reel ${slot.number} · ${slot.niche}</span>
             <h3 class="text-2xl font-display font-bold text-white mt-1">${slot.title}</h3>
             <p class="text-xs text-zinc-400 mt-1">${slot.archetype} · ${slot.runtime}</p>
           </div>
 
           <div class="grid sm:grid-cols-12 gap-5 items-start">
             <div class="sm:col-span-5 rounded-2xl overflow-hidden border border-white/15 bg-black ratio-9-16 flex items-center justify-center">
-              ${liveVideo
-                ? `<video src="${liveVideo}" ${slot.image ? `poster="${slot.image}"` : ''} controls autoplay loop playsinline class="w-full h-full object-cover"></video>`
-                : slot.image
-                  ? `<img src="${slot.image}" alt="${slot.title}" class="w-full h-full object-cover" />`
-                  : `<div class="p-4 text-center"><i data-lucide="clapperboard" class="w-8 h-8 text-teal-400 mx-auto mb-2"></i><p class="text-xs text-zinc-400">9:16 Video Slot</p></div>`
-              }
+              <video src="${slot.videoSrc}" poster="${slot.image}" controls autoplay loop playsinline class="w-full h-full object-cover"></video>
             </div>
             <div class="sm:col-span-7 space-y-4">
-              <div class="p-3.5 rounded-xl bg-[#11161D] border border-white/10">
+              <div class="p-4 rounded-xl bg-[#11161D] border border-white/10">
                 <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">0–3s Scroll-Stop Hook</p>
-                <p class="text-sm text-white mt-1 font-medium">${slot.hook}</p>
+                <p class="text-sm text-white mt-1.5 font-medium leading-relaxed">${slot.hook}</p>
               </div>
-              <div>
-                <p class="text-xs font-bold text-zinc-200 mb-1">Conversion Psychology</p>
-                <p class="text-xs text-zinc-400 leading-relaxed">${slot.psychology}</p>
+              <div class="p-4 rounded-xl bg-[#11161D]/60 border border-white/10">
+                <p class="text-[11px] uppercase tracking-wider text-teal-400 font-bold">Conversion Psychology</p>
+                <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">${slot.psychology}</p>
               </div>
-              <div>
-                <p class="text-xs font-bold text-zinc-200 mb-1">Production Status / Next Step</p>
-                <p class="text-xs text-zinc-400 leading-relaxed">${slot.deliverablesNeeded}</p>
-              </div>
-
-              <!-- Instant Local MP4 Preview Loader (lets user test 1000126805.mp4 live!) -->
-              <div class="p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/30 space-y-2">
-                <label for="localMp4Input" class="block text-xs font-bold text-teal-300">Test Any Local MP4 Video in This Loop Right Now</label>
-                <input id="localMp4Input" type="file" accept="video/mp4,video/webm" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-500 file:text-zinc-950 hover:file:bg-teal-400 cursor-pointer" />
-              </div>
-
-              <div class="pt-2 border-t border-white/10 space-y-2">
-                <label for="slotVideoInput" class="block text-xs font-semibold text-zinc-200">Or Save Instagram Reel / Hosted Video URL</label>
-                <div class="flex gap-2">
-                  <input id="slotVideoInput" type="url" value="${currentUrl}" placeholder="https://instagram.com/reel/..." class="flex-1 px-3 py-2 rounded-lg bg-[#11161D] border border-white/10 text-xs text-white focus:outline-none focus:border-teal-400" />
-                  <button id="saveSlotUrlBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs">Save</button>
-                </div>
-                ${currentUrl ? `<a href="${currentUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-teal-400 hover:underline pt-1">Open linked video ↗</a>` : ''}
+              <div class="pt-2">
+                <button type="button" id="modalRequestSimilarBtn" class="btn-primary w-full py-3.5 px-5 rounded-xl text-sm inline-flex items-center justify-center gap-2 interactive">
+                  Request a Custom Ad Like This
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <p class="text-[11px] text-zinc-400 text-center mt-2">Delivered in 48 hours · $0 upfront, pay only on approval.</p>
               </div>
             </div>
           </div>
@@ -1256,48 +1179,16 @@
       document.getElementById('slotModal').classList.remove('hidden');
       lucide.createIcons();
 
-      document.getElementById('localMp4Input').addEventListener('change', (ev) => {
-        const file = ev.target.files && ev.target.files[0];
-        if (!file) return;
-        const objUrl = URL.createObjectURL(file);
-        localPreviewUrls[slot.id] = objUrl;
-        showToast('Loaded ' + file.name + ' into looping preview!');
-        renderPortfolio();
-        openSlotModal(slot.id);
-      });
-
-      document.getElementById('saveSlotUrlBtn').addEventListener('click', () => {
-        const val = document.getElementById('slotVideoInput').value.trim();
-        if (val) {
-          savedVideoUrls[slot.id] = val;
-          showToast('Video URL saved to Slot ' + slot.number);
-        } else {
-          delete savedVideoUrls[slot.id];
-          showToast('Video URL cleared');
-        }
-        persistState();
-        renderPortfolio();
-        openSlotModal(slot.id);
-      });
+      const reqBtn = document.getElementById('modalRequestSimilarBtn');
+      if (reqBtn) {
+        reqBtn.addEventListener('click', () => {
+          document.getElementById('slotModal').classList.add('hidden');
+          document.getElementById('intakeModal').classList.remove('hidden');
+        });
+      }
     }
 
-    function renderChecklist() {
-      const grid = document.getElementById('checklistGrid');
-      const doneCount = checklistState.filter(c => c.done).length;
-      const total = checklistState.length;
-      const pct = total ? Math.round((doneCount / total) * 100) : 0;
-
-      document.getElementById('readinessPercent').textContent = pct + '%';
-      document.getElementById('readinessCount').textContent = `${doneCount} / ${total} completed`;
-      document.getElementById('readinessBar').style.width = pct + '%';
-
-      grid.innerHTML = checklistState.map(item => `
-        <label class="flex items-start gap-3 p-3.5 rounded-xl bg-[#07090C] border ${item.done ? 'border-teal-500/40' : 'border-white/10'} cursor-pointer hover:border-amber-400/40 transition interactive">
-          <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-teal-500 rounded cursor-pointer" />
-          <span class="text-xs sm:text-sm ${item.done ? 'line-through text-zinc-500' : 'text-zinc-200'}">${item.label}</span>
-        </label>
-      `).join('');
-    }
+    function renderChecklist() {}
 
     function updateSavingsCalculator(ads) {
       const oldCost = ads * 1000;
@@ -1529,54 +1420,18 @@
         const trigger = e.target.closest('[data-open-slot]');
         if (trigger) openSlotModal(trigger.getAttribute('data-open-slot'));
       });
-      document.getElementById('closeSlotBtn').addEventListener('click', () => document.getElementById('slotModal').classList.add('hidden'));
+      const closeSlotModal = () => { const m = document.getElementById('slotModal'); m.querySelectorAll('video').forEach(v => v.pause()); m.classList.add('hidden'); };
+      document.getElementById('closeSlotBtn').addEventListener('click', closeSlotModal);
 
       ['intakeModal', 'slotModal'].forEach(id => {
         const el = document.getElementById(id);
-        el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
-      });
-
-      // Save links
-      document.getElementById('saveLinksBtn').addEventListener('click', () => {
-        agencyLinks.igHandle = document.getElementById('inputIgHandle').value.trim() || '@frameleadmedia';
-        agencyLinks.igUrl = document.getElementById('inputIgUrl').value.trim() || 'https://instagram.com/frameleadmedia';
-        agencyLinks.email = document.getElementById('inputEmail').value.trim() || 'frameleadmedia@gmail.com';
-        persistState();
-        applyLinksToDOM();
-        showToast('Agency links updated!');
+        el.addEventListener('click', (e) => { if (e.target === el) { el.querySelectorAll('video').forEach(v => v.pause()); el.classList.add('hidden'); } });
       });
 
       // FAQ toggles
       document.querySelectorAll('.faq-trigger').forEach(btn => {
         btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
       });
-
-      // Checklist toggles
-      document.getElementById('checklistGrid').addEventListener('change', (e) => {
-        const cb = e.target.closest('input[data-check-id]');
-        if (!cb) return;
-        const target = checklistState.find(c => c.id === cb.getAttribute('data-check-id'));
-        if (target) {
-          target.done = cb.checked;
-          persistState();
-          renderChecklist();
-        }
-      });
-
-      // Founder tracker visibility
-      const trackerSection = document.getElementById('founder-tracker');
-      document.getElementById('toggleClientViewBtn').addEventListener('click', () => {
-        trackerSection.classList.add('hidden');
-        showToast('Founder panel hidden — pure client view active.');
-      });
-      const showAndScrollTracker = () => {
-        trackerSection.classList.remove('hidden');
-        mobileMenu.classList.add('hidden');
-        trackerSection.scrollIntoView({ behavior: 'smooth' });
-      };
-      document.getElementById('navTrackerBtn').addEventListener('click', showAndScrollTracker);
-      document.getElementById('mobileTrackerBtn').addEventListener('click', showAndScrollTracker);
-      document.getElementById('footerRestoreTracker').addEventListener('click', showAndScrollTracker);
 
       // Intake submit
       document.getElementById('intakeForm').addEventListener('submit', (e) => {

@@ -545,7 +545,7 @@
           </div>
         </div>
 
-        <div id="portfolioGrid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
         <div class="mt-12 text-center reveal">
           <button type="button" data-open-intake class="btn-primary px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 interactive">
@@ -1338,8 +1338,10 @@
             entry.target.classList.add('visible');
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.02 });
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      // Failsafe: ensure above-fold / short-viewport elements never stay hidden
+      setTimeout(() => document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * 1.15) el.classList.add('visible'); }), 250);
     }
 
     function copyTextSafe(text) {

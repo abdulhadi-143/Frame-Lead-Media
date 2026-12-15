@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameLead Media — Conversion Diagnostics &amp; Performance Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap');
+
+    :root {
+      --bg: #07090C;
+      --surface: #0E1217;
+      --surface-2: #141A21;
+      --border: rgba(255, 255, 255, 0.085);
+      --teal: #1FB29A;
+      --teal-glow: rgba(31, 178, 154, 0.22);
+      --gold: #D49553;
+      --gold-glow: rgba(212, 149, 83, 0.24);
+      --ivory: #F4F2EE;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtle tactile film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: radial-gradient(rgba(255,255,255,0.8) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+
+    /* Fluid Pointer Spotlight & Trail */
+    #pointerGlow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 560px;
+      height: 560px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, rgba(31,178,154,0.13) 0%, rgba(212,149,83,0.08) 38%, transparent 70%);
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #pointerRing {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(212, 149, 83, 0.55);
+      box-shadow: 0 0 18px rgba(31, 178, 154, 0.25);
+      pointer-events: none;
+      z-index: 70;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform, width, height;
+      opacity: 0;
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+    }
+
+    #pointerRing.active {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(31, 178, 154, 0.85);
+      background: rgba(31, 178, 154, 0.08);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #pointerGlow, #pointerRing { display: none !important; }
+    }
+
+    /* Glass Nav & Surfaces */
+    .glass-nav {
+      background: rgba(7, 9, 12, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-surface {
+      background: linear-gradient(160deg, rgba(20, 26, 33, 0.88), rgba(11, 14, 18, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+    }
+
+    .phone-frame {
+      background: #050709;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 30px 70px -20px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(31, 178, 154, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Realistic Floating Keyframes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes floatMedium {
+      0%, 100% { transform: translateY(-6px); }
+      50% { transform: translateY(6px); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(4px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-1 { animation: floatSlow 6.5s ease-in-out infinite; }
+    .float-2 { animation: floatMedium 5.6s ease-in-out infinite; }
+    .float-3 { animation: floatAlt 7.2s ease-in-out infinite; }
+
+    /* Scroll Reveal Flow */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Interactive 3D Card Hover */
+    .tilt-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+    .tilt-card:hover {
+      border-color: rgba(212, 149, 83, 0.5);
+      box-shadow: 0 28px 60px -24px rgba(31, 178, 154, 0.22);
+    }
+
+    .ratio-9-16 { aspect-ratio: 9 / 16; }
+
+    /* Primary & Secondary Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #D49553 0%, #E7AF6E 100%);
+      color: #07090C;
+      font-weight: 700;
+      box-shadow: 0 12px 32px -10px rgba(212, 149, 83, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 18px 38px -10px rgba(212, 149, 83, 0.7);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--ivory);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(31, 178, 154, 0.12);
+      border-color: rgba(31, 178, 154, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .text-gradient {
+      background: linear-gradient(95deg, #F4F2EE 10%, #E7AF6E 55%, #1FB29A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-content { max-height: 320px; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    /* Stage Selector Pills */
+    .stage-tab {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+    .stage-tab:hover {
+      border-color: rgba(31, 178, 154, 0.45);
+      background: rgba(31, 178, 154, 0.07);
+    }
+    .stage-tab.active {
+      background: linear-gradient(135deg, rgba(31, 178, 154, 0.18), rgba(212, 149, 83, 0.12));
+      border-color: rgba(31, 178, 154, 0.75);
+      box-shadow: 0 12px 28px -14px rgba(31, 178, 154, 0.45);
+    }
+
+    /* Fluid Pointer Ribbon Canvas */
+    #flowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0.72;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/30 selection:text-teal-200">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="pointerGlow" aria-hidden="true"></div>
+  <div id="pointerRing" aria-hidden="true"></div>
+  <canvas id="flowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 interactive">
+        <img src="logo.jpg" alt="FrameLead Media Logo" class="w-9 h-9 rounded-xl object-cover border border-white/15 shadow-lg" />
+        <div class="leading-tight">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white block">FRAMELEAD MEDIA</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-teal-400 hidden sm:block">Conversion Diagnostics &amp; Creative</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-300">
+        <a href="#diagnosis" class="hover:text-white transition interactive">Diagnostic Method</a>
+        <a href="#stage-finder" class="hover:text-white transition interactive">Stage Predictor</a>
+        <a href="#portfolio" class="hover:text-white transition interactive">Case Proofs</a>
+        <a href="#engagement" class="hover:text-white transition interactive">How We Work</a>
+        <a href="#faq" class="hover:text-white transition interactive">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-intake class="btn-primary px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap interactive">
+          Book Free Diagnosis
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-white/10 text-zinc-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#07090C] px-4 py-4 space-y-3 text-sm">
+      <a href="#diagnosis" class="block text-zinc-300 hover:text-white mobile-nav-link">4-Pillar Diagnostic Method</a>
+      <a href="#stage-finder" class="block text-zinc-300 hover:text-white mobile-nav-link">Business Stage Predictor</a>
+      <a href="#portfolio" class="block text-zinc-300 hover:text-white mobile-nav-link">Diagnostic Case Proofs</a>
+      <a href="#instagram" class="block text-zinc-300 hover:text-white mobile-nav-link">Studio Feed &amp; Contact</a>
+      <a href="#engagement" class="block text-zinc-300 hover:text-white mobile-nav-link">Engagement Models</a>
+      <a href="#faq" class="block text-zinc-300 hover:text-white mobile-nav-link">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- BLOCK 1: DIAGNOSTIC-FIRST HERO + FLOATING 9:16 CASE PROOFS -->
+    <section class="relative overflow-hidden border-b border-white/10">
+      <div class="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-teal-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left: High-Authority Diagnostic Positioning -->
+          <div class="lg:col-span-6 space-y-6 reveal visible">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-teal-500/30 text-xs font-medium text-teal-300">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              Conversion Diagnostics · Brand Taste Architecture · High-Intent Creative
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-display font-bold text-white leading-[1.04]">
+              We diagnose your <span class="font-editorial text-amber-300 font-normal text-[1.12em]">growth stage</span>—then build creative your ideal buyers <span class="text-gradient">can't ignore.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
+              Most brands waste ad spend on generic, look-alike creative that talks to the wrong audience at the wrong stage. Before we script a single frame, we diagnose your <strong class="text-white">business stage</strong>, mine your <strong class="text-white">customer reviews &amp; competitors</strong>, and lock a <strong class="text-white">distinct brand taste</strong> engineered to pull in conversion-ready traffic.
+            </p>
+
+            <!-- Doctor vs. Waiter Positioning Box -->
+            <div class="p-4 rounded-2xl card-surface border-l-2 border-l-teal-400 max-w-xl">
+              <div class="flex items-center gap-2 mb-1">
+                <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-amber-400"></i>
+                <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Doctors, not order-takers</p>
+              </div>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Commodity agencies ask *"What video do you want?"* and hand back templates that look like every competitor in the feed. We find the exact bottleneck stopping your ideal clients from buying—and prescribe creative built specifically for your brand's voice and market stage.
+              </p>
+            </div>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button type="button" data-open-intake class="btn-primary px-6 py-4 rounded-xl text-sm sm:text-base inline-flex items-center justify-center gap-2 interactive">
+                Request Free Business Diagnosis
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <a href="#stage-finder" class="btn-secondary px-5 py-4 rounded-xl text-sm sm:text-base inline-flex items-center justify-center gap-2 interactive">
+                <i data-lucide="compass" class="w-4 h-4 text-teal-400"></i>
+                <span>Check Your Market Stage</span>
+              </a>
+            </div>
+
+            <!-- Authority Metrics Bar -->
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10 max-w-lg">
+              <div>
+                <p class="text-xl sm:text-2xl font-display font-bold text-white">Stage-First</p>
+                <p class="text-[11px] text-zinc-400">Awareness-matched angles</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-display font-bold text-teal-400">Review-Led</p>
+                <p class="text-[11px] text-zinc-400">Real VoC buyer triggers</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-display font-bold text-amber-300">Zero Slop</p>
+                <p class="text-[11px] text-zinc-400">Distinct brand persona</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Floating 3-Phone Creative Proof Showcase (All 3 Real Looping Videos) -->
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 items-center">
+
+              <!-- Left Phone: Luxury Editorial -->
+              <div class="float-1">
+                <div data-open-slot="slot-6" class="cursor-pointer phone-frame rounded-2xl overflow-hidden ratio-9-16 relative group interactive">
+                  <video src="coat-ad.mp4" poster="coat-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 border border-white/15 text-[9px] font-semibold text-zinc-200">Brand Taste</div>
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 pointer-events-none">
+                    <p class="text-[9px] uppercase tracking-wider text-amber-300 font-bold">Luxury Authority</p>
+                    <p class="text-xs font-display font-bold text-white leading-tight">One Line of Red</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center Hero Phone: Pattern-Interrupt Case Proof -->
+              <div class="float-2 -my-4 z-10">
+                <div class="phone-frame rounded-[1.6rem] p-1.5 border-teal-400/50 relative shadow-2xl">
+                  <div class="relative rounded-[1.25rem] overflow-hidden ratio-9-16 bg-black">
+                    <video id="heroLoopVideo" src="serum-ad.mp4" poster="serum-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+
+                    <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 border border-teal-400/40 text-[9px] font-bold text-teal-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+                        CASE PROOF
+                      </span>
+                      <button id="heroMuteBtn" type="button" aria-label="Toggle Sound" class="w-7 h-7 rounded-full bg-black/75 border border-white/20 text-white flex items-center justify-center hover:border-amber-400 transition interactive">
+                        <i data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+
+                    <div class="absolute bottom-3 left-3 right-3 pointer-events-none">
+                      <p class="text-[9px] uppercase tracking-widest text-amber-300 font-bold">Crowded-Market Differentiator</p>
+                      <p class="text-xs sm:text-sm font-display font-bold text-white leading-tight mt-0.5">Rocco — Sandpaper Pet</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Phone: Solar FPV -->
+              <div class="float-3">
+                <div data-open-slot="slot-4" class="cursor-pointer phone-frame rounded-2xl overflow-hidden ratio-9-16 relative group interactive">
+                  <video src="solar-fpv-ad.mp4" poster="solar-fpv-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 border border-white/15 text-[9px] font-semibold text-zinc-200">High-Intent</div>
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 pointer-events-none">
+                    <p class="text-[9px] uppercase tracking-wider text-teal-300 font-bold">Solar &amp; Home</p>
+                    <p class="text-xs font-display font-bold text-white leading-tight">Rooftop to Room</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <p class="text-center text-[11px] text-zinc-400 mt-5">
+              Every campaign above was engineered for a specific market stage and distinct brand taste. Tap sound or click any reel to inspect the diagnosis behind it.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: THE 4-PILLAR DIAGNOSTIC ARCHITECTURE + ANTI-SLOP CONTRAST -->
+    <section id="diagnosis" class="py-16 sm:py-24 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.22em] text-teal-400 font-bold mb-2">The FrameLead Diagnostic System</p>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">
+            Stop uploading look-alike ads. Build creative from <span class="font-editorial text-amber-300 text-[1.15em]">diagnosis</span>, not guesswork.
+          </h2>
+          <p class="text-sm text-zinc-400 mt-3">
+            Every business sits at a different stage of market sophistication. Before producing a single asset, we run a 4-layer diagnostic to pinpoint what is actually stopping your ideal buyers from converting.
+          </p>
+        </div>
+
+        <!-- 4 Core Diagnostic Pillars -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10 reveal">
+          <div class="p-6 rounded-2xl card-surface border-t-2 border-t-teal-400 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center mb-4">
+                <i data-lucide="activity" class="w-5 h-5"></i>
+              </div>
+              <p class="text-[10px] uppercase tracking-widest text-teal-400 font-bold">Pillar 01</p>
+              <h3 class="text-base font-display font-bold text-white mt-1">Business &amp; Market Stage Diagnosis</h3>
+              <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                We analyze your business model, growth stage, and your buyers' awareness level (Unaware to Most Aware) so your message matches where your market actually stands today.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl card-surface border-t-2 border-t-amber-400 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center mb-4">
+                <i data-lucide="message-square-quote" class="w-5 h-5"></i>
+              </div>
+              <p class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">Pillar 02</p>
+              <h3 class="text-base font-display font-bold text-white mt-1">Review &amp; Competitor Forensics</h3>
+              <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                We dissect your 1-star, 3-star, and 5-star reviews—plus your competitors' longest-running ads—to extract the real objections, buying triggers, and exact phrasing your customers trust.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl card-surface border-t-2 border-t-teal-400 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center mb-4">
+                <i data-lucide="fingerprint" class="w-5 h-5"></i>
+              </div>
+              <p class="text-[10px] uppercase tracking-widest text-teal-400 font-bold">Pillar 03</p>
+              <h3 class="text-base font-display font-bold text-white mt-1">Brand Taste &amp; Internet Persona</h3>
+              <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                We audit your existing content to map your signature visual taste and online persona—separating your brand completely from the generic, identical AI videos flooding social feeds.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl card-surface border-t-2 border-t-amber-400 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center mb-4">
+                <i data-lucide="crosshair" class="w-5 h-5"></i>
+              </div>
+              <p class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">Pillar 04</p>
+              <h3 class="text-base font-display font-bold text-white mt-1">Conversion-Traffic Engineering</h3>
+              <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Creative is the new targeting. We remove the exact friction blocking your ideal clients and engineer hooks that call out high-intent buyers ready to convert—not empty views.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrast Matrix: Generic Agencies vs. FrameLead Diagnostic Studio -->
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch reveal">
+          <div class="lg:col-span-5 p-6 rounded-2xl bg-zinc-950/80 border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-2.5 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-red-300 text-[11px] font-semibold">Generic Ad &amp; AI Video Shops</span>
+                <span class="text-xs text-zinc-500 font-mono">TEMPLATE TRAP</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span class="text-xs sm:text-sm text-zinc-400">Use the same copy-paste hooks &amp; visuals for every client—instant scroll-past</span>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span class="text-xs sm:text-sm text-zinc-400">Never diagnose your business model, buyer awareness stage, or real reviews</span>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span class="text-xs sm:text-sm text-zinc-400">Chase cheap vanity views instead of filtering in conversion-ready buyers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-6 rounded-2xl card-surface border-teal-500/35 flex flex-col justify-between relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-teal-500/10 blur-2xl"></div>
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/40 text-teal-300 text-[11px] font-bold">FrameLead Media · Diagnostic Partner</span>
+                <span class="text-xs text-amber-300 font-mono font-bold">TAILORED TO YOUR STAGE</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-[#07090C]/80 border border-teal-500/20">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
+                  <span class="text-xs sm:text-sm text-zinc-200"><strong class="text-white">Stage-Matched Strategy:</strong> We prescribe the exact angle your current growth stage and market sophistication require.</span>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-[#07090C]/80 border border-teal-500/20">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
+                  <span class="text-xs sm:text-sm text-zinc-200"><strong class="text-white">Proprietary Brand Taste:</strong> Every frame mirrors your brand's real identity and elevates your social presence above generic feed clutter.</span>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-[#07090C]/80 border border-teal-500/20">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
+                  <span class="text-xs sm:text-sm text-zinc-200"><strong class="text-white">Bottleneck Removal:</strong> Scripts built directly from review objections and competitor gaps to attract high-intent conversion traffic.</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs text-zinc-400">Want us to diagnose your current ads, reviews, and brand positioning?</p>
+              <button type="button" data-open-intake class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap interactive">
+                Get Free Diagnosis →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: INTERACTIVE BUSINESS STAGE & CREATIVE PRESCRIPTION PREDICTOR -->
+    <section id="stage-finder" class="py-16 sm:py-24 border-b border-white/10 bg-[#05070A]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <div class="rounded-3xl card-surface p-6 sm:p-10 border-amber-500/25 relative overflow-hidden">
+          <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl"></div>
+          <div class="relative">
+            <div class="max-w-2xl mb-8">
+              <p class="text-xs uppercase tracking-[0.22em] text-teal-400 font-bold mb-2">Interactive Diagnostic · Stage Predictor</p>
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-white leading-tight">
+                Select your current business stage to see what's actually blocking conversions.
+              </h2>
+              <p class="text-sm text-zinc-400 mt-2">
+                Most ad campaigns fail because the creative belongs to the wrong stage. Pick where your brand sits right now:
+              </p>
+            </div>
+
+            <!-- 4 Interactive Stage Tabs -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7" id="stageTabs">
+              <button type="button" data-stage="early" class="stage-tab active text-left p-4 rounded-2xl interactive">
+                <span class="text-[10px] uppercase tracking-widest text-teal-400 font-bold block">Stage 01</span>
+                <span class="text-sm font-display font-bold text-white mt-1 block">Early Proof &amp; First Scale</span>
+              </button>
+              <button type="button" data-stage="crowded" class="stage-tab text-left p-4 rounded-2xl interactive">
+                <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold block">Stage 02</span>
+                <span class="text-sm font-display font-bold text-white mt-1 block">Crowded-Market Differentiation</span>
+              </button>
+              <button type="button" data-stage="fatigue" class="stage-tab text-left p-4 rounded-2xl interactive">
+                <span class="text-[10px] uppercase tracking-widest text-teal-400 font-bold block">Stage 03</span>
+                <span class="text-sm font-display font-bold text-white mt-1 block">Scaling Past Ad Fatigue</span>
+              </button>
+              <button type="button" data-stage="authority" class="stage-tab text-left p-4 rounded-2xl interactive">
+                <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold block">Stage 04</span>
+                <span class="text-sm font-display font-bold text-white mt-1 block">High-Ticket Trust &amp; Authority</span>
+              </button>
+            </div>
+
+            <!-- Live Diagnostic Output Panel -->
+            <div class="rounded-2xl bg-[#07090C] border border-white/10 p-6 sm:p-7">
+              <div class="grid md:grid-cols-3 gap-5">
+                <div class="p-4 rounded-xl bg-white/[0.025] border border-white/10">
+                  <p class="text-[10px] uppercase tracking-widest text-teal-400 font-bold">Buyer Awareness Profile</p>
+                  <p id="diagAwareness" class="text-sm font-display font-bold text-white mt-1.5"></p>
+                  <p id="diagAwarenessDesc" class="text-xs text-zinc-400 mt-1.5 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/[0.025] border border-white/10">
+                  <p class="text-[10px] uppercase tracking-widest text-red-300 font-bold">Primary Conversion Bottleneck</p>
+                  <p id="diagBottleneck" class="text-sm font-display font-bold text-white mt-1.5"></p>
+                  <p id="diagBottleneckDesc" class="text-xs text-zinc-400 mt-1.5 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30">
+                  <p class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">FrameLead Prescription</p>
+                  <p id="diagPrescription" class="text-sm font-display font-bold text-white mt-1.5"></p>
+                  <p id="diagPrescriptionDesc" class="text-xs text-zinc-200 mt-1.5 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-xs text-zinc-400">
+                  Want our team to audit your real reviews, competitors, and existing content for this stage?
+                </p>
+                <button type="button" id="stageCtaBtn" data-open-intake class="btn-primary px-6 py-3 rounded-xl text-xs sm:text-sm whitespace-nowrap interactive">
+                  Run My Full Custom Diagnosis →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: DIAGNOSTIC CASE PROOFS (ALL 7 LIVE LOOPING REELS) -->
+    <section id="portfolio" class="py-16 sm:py-24 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-bold mb-2">Diagnostic Case Proofs · 9:16 Campaigns</p>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">
+              Distinct brand taste. Engineered for <span class="font-editorial text-teal-300 text-[1.15em]">conversion.</span>
+            </h2>
+            <p class="text-sm text-zinc-400 mt-2">
+              Notice how none of these seven campaigns look alike—each one was built from a specific market stage, buyer objection, and proprietary brand persona. Click any reel to inspect the diagnosis behind it.
+            </p>
+          </div>
+
+          <div class="inline-flex flex-wrap p-1 rounded-xl bg-zinc-900/90 border border-white/10 self-start gap-1">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500 text-zinc-950 transition interactive">All Proofs (7)</button>
+            <button type="button" data-filter="dtc" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">DTC &amp; Luxury (3)</button>
+            <button type="button" data-filter="app" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">Apps &amp; Home (2)</button>
+            <button type="button" data-filter="solar" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition interactive">Local &amp; B2B (2)</button>
+          </div>
+        </div>
+
+        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div class="mt-12 text-center reveal">
+          <button type="button" data-open-intake class="btn-primary px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 interactive">
+            Diagnose My Brand &amp; Build a Custom Concept
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: STUDIO FEED & DIRECT FOUNDER DESK -->
+    <section id="instagram" class="py-16 sm:py-22 border-b border-white/10 bg-[#05070A]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-bold">Direct Strategy Desk</p>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-white">Work directly with the strategists diagnosing your brand.</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              No junior account managers reading scripts. Follow our weekly creative teardowns, brand-taste experiments, and conversion breakdowns on Instagram—or reach out directly.
+            </p>
+
+            <div class="p-5 rounded-2xl card-surface space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Founders' Desk</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] text-zinc-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+                  Replies in &lt; 12h
+                </span>
+              </div>
+              <div class="space-y-2.5 text-sm">
+                <a href="mailto:frameleadmedia@gmail.com" class="flex items-center justify-between p-3 rounded-xl bg-[#07090C] border border-white/10 hover:border-teal-400/50 transition interactive">
+                  <span class="flex items-center gap-2.5 text-zinc-200 font-medium">
+                    <i data-lucide="mail" class="w-4 h-4 text-amber-300"></i>
+                    frameleadmedia@gmail.com
+                  </span>
+                  <span class="text-xs text-teal-400 font-semibold">Email ↗</span>
+                </a>
+                <a href="https://instagram.com/frameleadmedia" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#07090C] border border-white/10 hover:border-teal-400/50 transition interactive">
+                  <span class="flex items-center gap-2.5 text-zinc-200 font-medium">
+                    <i data-lucide="instagram" class="w-4 h-4 text-teal-400"></i>
+                    @frameleadmedia
+                  </span>
+                  <span class="text-xs text-teal-400 font-semibold">DM Us ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl card-surface p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                <div class="flex items-center gap-3.5">
+                  <img src="logo.jpg" alt="FrameLead Media" class="w-14 h-14 rounded-full object-cover border-2 border-teal-400/70 shadow-lg shrink-0" />
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-white text-base">@frameleadmedia</span>
+                      <span class="px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300 text-[10px] font-bold">Diagnostic Studio</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-0.5">Conversion Diagnostics &amp; Performance Creative · frameleadmedia@gmail.com</p>
+                  </div>
+                </div>
+                <a href="https://instagram.com/frameleadmedia" target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-2 rounded-xl text-xs text-center shrink-0 interactive">
+                  Open Instagram ↗
+                </a>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 mt-5">
+                <div data-open-slot="slot-2" class="cursor-pointer rounded-xl overflow-hidden border border-teal-400/40 bg-black ratio-9-16 relative interactive">
+                  <video src="serum-ad.mp4" poster="serum-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
+                    <p class="text-[10px] font-bold text-white">Rocco Serum</p>
+                    <p class="text-[9px] text-teal-300">Pattern Interrupt</p>
+                  </div>
+                </div>
+
+                <div data-open-slot="slot-6" class="cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-black ratio-9-16 relative interactive">
+                  <video src="coat-ad.mp4" poster="coat-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
+                    <p class="text-[10px] font-bold text-white">One Line of Red</p>
+                    <p class="text-[9px] text-amber-300">Brand Taste Lock</p>
+                  </div>
+                </div>
+
+                <div data-open-slot="slot-1" class="cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-black ratio-9-16 relative interactive">
+                  <video src="nica-ad.mp4" poster="nica-poster.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
+                    <p class="text-[10px] font-bold text-white">NİCA · 40 Secs</p>
+                    <p class="text-[9px] text-teal-300">Problem-Aware Hook</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 6: HOW WE PARTNER (DIAGNOSTIC-FIRST ENGAGEMENT) -->
+    <section id="engagement" class="py-16 sm:py-24 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.22em] text-teal-400 font-bold mb-2">How We Partner</p>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Diagnosis first. Creative built only for what your stage needs.</h2>
+          <p class="text-sm text-zinc-400 mt-2">Every engagement starts with a complimentary Business &amp; Creative Diagnosis—so you see the exact conversion leaks before committing a dollar.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-7 rounded-3xl card-surface border-amber-400/50 flex flex-col justify-between relative">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold mb-4">Step 01 · Diagnostic Pilot</span>
+              <h3 class="text-2xl font-display font-bold text-white">Conversion Diagnosis &amp; Campaign Sprint</h3>
+              <p class="text-xs text-teal-400 font-semibold mt-2">Start with a free diagnostic audit + custom proof concept first.</p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i> Full Business Model &amp; Buyer-Awareness Stage Diagnosis</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i> 1-Star / 3-Star / 5-Star Review Mining &amp; Competitor Ad Teardown</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i> Custom Brand Taste &amp; Internet Persona Blueprint (zero generic look)</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i> Stage-matched 9:16 campaign suite engineered for conversion traffic</li>
+              </ul>
+            </div>
+            <button type="button" data-open-intake class="btn-primary w-full py-3.5 rounded-xl text-sm mt-8 interactive">
+              Request My Free Diagnosis →
+            </button>
+          </div>
+
+          <div class="p-7 rounded-3xl card-surface flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-zinc-300 text-[11px] font-semibold mb-4">Step 02 · Ongoing Growth Partner</span>
+              <h3 class="text-2xl font-display font-bold text-white">Continuous Creative Intelligence</h3>
+              <p class="text-xs text-zinc-400 mt-2">Built for brands scaling paid acquisition who refuse to look generic.</p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i> Ongoing creative refreshes mapped to live buyer &amp; funnel data</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i> Multi-angle hook testing to systematically lower acquisition cost</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i> Strict Brand-Taste Guardrails so every drop compounds brand equity</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i> Direct strategy access with founders Abdul Hadi &amp; Waqas Hussain</li>
+              </ul>
+            </div>
+            <button type="button" data-open-intake class="btn-secondary w-full py-3.5 rounded-xl text-sm font-semibold mt-8 interactive">
+              Start With Free Diagnosis First
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 7: FAQ -->
+    <section id="faq" class="py-16 sm:py-24 border-b border-white/10 bg-[#05070A]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 reveal">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-bold mb-2">Straight Answers</p>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Frequently asked questions</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item rounded-2xl card-surface open">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 interactive">
+              <span class="text-sm sm:text-base font-semibold text-white">How are you different from a typical video or AI ad agency?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-teal-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-zinc-400 leading-relaxed">
+                Typical agencies sell commodity videos using recycled templates—which is why so many ads today look identical and get ignored. We operate as conversion diagnosers first: we evaluate your business stage, mine real buyer reviews and competitor weaknesses, define your brand's distinct visual taste, and only then build creative tailored to your exact bottleneck.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl card-surface">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 interactive">
+              <span class="text-sm sm:text-base font-semibold text-white">How do you figure out our brand's "taste" and internet persona?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-teal-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-zinc-400 leading-relaxed">
+                If you already have existing content, brand visuals, or founder videos, we audit what resonated with your audience and elevate it into a cohesive, unmistakable visual system. If you're building your presence from scratch, we design a proprietary Brand World around your positioning so your ads feel distinctly yours—never generic.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl card-surface">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 interactive">
+              <span class="text-sm sm:text-base font-semibold text-white">How does creative actually target "conversion traffic"?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-teal-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-zinc-400 leading-relaxed">
+                On modern ad platforms (Meta, TikTok, YouTube), the algorithm decides who sees your ad based on who stops, watches, and engages. By writing hooks straight from real customer pain points and matching your buyer's exact awareness stage, the creative itself filters in high-intent buyers and filters out unqualified scrollers.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl card-surface">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 interactive">
+              <span class="text-sm sm:text-base font-semibold text-white">What happens after I request a free diagnosis?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-teal-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-zinc-400 leading-relaxed">
+                Within 24 hours, we review your website, existing content, public reviews, and top competitors—then send back a concise diagnostic breakdown showing your current stage, the #1 friction blocking your ideal clients, and the exact creative direction we recommend before you commit to anything.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <button type="button" data-open-intake class="btn-primary px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 interactive">
+            Request Your Free Conversion Diagnosis
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-[#05070A]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <div class="flex items-center gap-3">
+        <img src="logo.jpg" alt="FrameLead Media" class="w-7 h-7 rounded-lg object-cover border border-white/15" />
+        <span class="text-zinc-200 font-display font-bold">FRAMELEAD MEDIA</span>
+        <span>· Conversion Diagnostics &amp; Creative · Abdul Hadi &amp; Waqas Hussain</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://instagram.com/frameleadmedia" target="_blank" rel="noopener noreferrer" class="hover:text-white transition interactive">Instagram</a>
+        <a href="mailto:frameleadmedia@gmail.com" class="hover:text-white transition interactive">frameleadmedia@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BUSINESS & CONVERSION DIAGNOSIS INTAKE -->
+  <div id="intakeModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-[#0B0E12] border border-white/15 p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+      <button id="closeIntakeBtn" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="intakeFormWrap">
+        <span class="text-[11px] uppercase tracking-widest text-teal-400 font-bold">Complimentary Audit · 24-Hour Turnaround</span>
+        <h3 class="text-2xl font-display font-bold text-white mt-1">Request Your Business Diagnosis</h3>
+        <p class="text-xs text-zinc-400 mt-1 mb-5">Tell us where your business stands. Goes directly to <strong class="text-zinc-200">frameleadmedia@gmail.com</strong>.</p>
+
+        <form id="intakeForm" class="space-y-3.5">
+          <div>
+            <label for="fCompany" class="block text-xs font-medium text-zinc-300 mb-1">1. Brand / Company Name *</label>
+            <input id="fCompany" required type="text" placeholder="e.g. Apex Solar or Lumina Skincare" class="w-full px-3.5 py-2.5 rounded-xl bg-[#11161D] border border-white/10 text-sm text-white focus:outline-none focus:border-teal-400" />
+          </div>
+          <div>
+            <label for="fStage" class="block text-xs font-medium text-zinc-300 mb-1">2. Current Business Stage *</label>
+            <select id="fStage" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#11161D] border border-white/10 text-sm text-white focus:outline-none focus:border-teal-400">
+              <option value="Stage 01: Early Proof & First Scale">Stage 01 — Early Proof &amp; First Scale</option>
+              <option value="Stage 02: Crowded-Market Differentiation">Stage 02 — Crowded-Market Differentiation</option>
+              <option value="Stage 03: Scaling Past Ad Fatigue">Stage 03 — Scaling Past Ad Fatigue</option>
+              <option value="Stage 04: High-Ticket Trust & Authority">Stage 04 — High-Ticket Trust &amp; Authority</option>
+            </select>
+          </div>
+          <div>
+            <label for="fBottleneck" class="block text-xs font-medium text-zinc-300 mb-1">3. What's currently stopping your ideal clients from converting? *</label>
+            <input id="fBottleneck" required type="text" placeholder="e.g. High CPC, generic ads, low trust, or unclear angle" class="w-full px-3.5 py-2.5 rounded-xl bg-[#11161D] border border-white/10 text-sm text-white focus:outline-none focus:border-teal-400" />
+          </div>
+          <div>
+            <label for="fUrl" class="block text-xs font-medium text-zinc-300 mb-1">4. Website &amp; Social / Review Link *</label>
+            <input id="fUrl" required type="text" placeholder="https://yourbrand.com or @yourbrand" class="w-full px-3.5 py-2.5 rounded-xl bg-[#11161D] border border-white/10 text-sm text-white focus:outline-none focus:border-teal-400" />
+          </div>
+          <div>
+            <label for="fEmail" class="block text-xs font-medium text-zinc-300 mb-1">5. Where should we send your diagnosis? *</label>
+            <input id="fEmail" required type="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#11161D] border border-white/10 text-sm text-white focus:outline-none focus:border-teal-400" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm mt-2 interactive">
+            Send My Diagnosis Brief →
+          </button>
+        </form>
+      </div>
+
+      <div id="intakeSuccessWrap" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-teal-500/15 text-teal-400 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-display font-bold text-white">Diagnosis Brief Ready</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Send this directly to <strong class="text-white">frameleadmedia@gmail.com</strong> or copy it for Instagram DM.
+        </p>
+        <pre id="briefPreview" class="text-left text-[11px] bg-[#11161D] border border-white/10 rounded-xl p-3.5 text-zinc-300 whitespace-pre-wrap"></pre>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a id="mailtoBriefBtn" href="mailto:frameleadmedia@gmail.com" class="btn-primary flex-1 py-2.5 rounded-xl text-xs text-center">Open in Email App</a>
+          <button id="copyBriefBtn" type="button" class="btn-secondary flex-1 py-2.5 rounded-xl text-xs font-semibold">Copy Brief</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DIAGNOSTIC CASE STUDY & LIVE VIDEO INSPECTOR -->
+  <div id="slotModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#0B0E12] border border-white/15 p-6 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+      <button id="closeSlotBtn" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="slotModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#0E1217] border border-teal-400/50 text-xs font-semibold text-white shadow-2xl"></div>
+
+  <script>
+    const STAGE_DIAGNOSES = {
+      early: {
+        selectValue: 'Stage 01: Early Proof & First Scale',
+        awareness: 'Unaware → Problem-Aware',
+        awarenessDesc: 'Prospects do not know your brand yet and have zero patience for product pitches before feeling understood.',
+        bottleneck: 'Invisible Positioning & Zero Trust',
+        bottleneckDesc: 'Generic product-feature ads get skipped instantly because buyers have no reason to stop or believe your claim.',
+        prescription: 'Review-Backed Problem Hook + Signature Persona',
+        prescriptionDesc: 'We mine early customer language to spotlight the exact daily frustration first, wrapped in a distinct visual persona that builds instant credibility.'
+      },
+      crowded: {
+        selectValue: 'Stage 02: Crowded-Market Differentiation',
+        awareness: 'Solution-Aware · High Skepticism',
+        awarenessDesc: 'Your ideal buyers already know competitors exist and have seen dozens of identical claims in their feed.',
+        bottleneck: 'Blending Into Look-Alike Competitor Ads',
+        bottleneckDesc: 'When your creative shares the same visual style and hooks as everyone else, you get forced into a price war.',
+        prescription: 'Pattern-Interrupt Metaphor + Competitor Gap Angle',
+        prescriptionDesc: 'We audit competitors’ 1-star & 3-star reviews to attack their blind spots using unmistakable brand taste no competitor can copy.'
+      },
+      fatigue: {
+        selectValue: 'Stage 03: Scaling Past Ad Fatigue',
+        awareness: 'Mixed Funnel · Rising CPA',
+        awarenessDesc: 'Your winning audiences have seen your core angle too many times, causing click costs to creep up and ROAS to dip.',
+        bottleneck: 'Single-Angle Creative Exhaustion',
+        bottleneckDesc: 'Tweaking colors or headlines on the same concept won’t unlock new conversion pockets—you need fresh buyer angles.',
+        prescription: 'Multi-Angle VoC Matrix + Conversion-Traffic Hooks',
+        prescriptionDesc: 'We extract untapped buying triggers from real reviews and ship fresh stage-matched angles that pull in new high-intent buyer segments.'
+      },
+      authority: {
+        selectValue: 'Stage 04: High-Ticket Trust & Authority',
+        awareness: 'Product-Aware · Risk-Averse Buyers',
+        awarenessDesc: 'High-value prospects are comparing options carefully; cheap-looking ads actively damage perceived value.',
+        bottleneck: 'Perceived Value vs. Price Friction',
+        bottleneckDesc: 'Loud, generic social ads repel premium buyers who judge your product quality by the craft of your brand presence.',
+        prescription: 'Editorial Brand Taste + Objection-First Proof',
+        prescriptionDesc: 'We build prestige-level visual storytelling paired with calm, review-backed proof that pre-sells ideal clients before they ever book a call.'
+      }
+    };
+
+    const PORTFOLIO_SLOTS = [
+      {
+        id: 'slot-2',
+        category: 'dtc',
+        number: '01',
+        title: 'Rocco the Sandpaper Pet (Serum)',
+        niche: 'DTC Skincare / Serum',
+        stageTag: 'Stage 02 · Crowded-Market Differentiator',
+        runtime: '28s · 9:16',
+        videoSrc: 'serum-ad.mp4',
+        image: 'serum-poster.jpg',
+        hook: '"Don’t pet me. I’m basically sandpaper… Whoa! How did that happen?!"',
+        bottleneck: 'Skincare buyers are blind to standard bathroom-mirror claims and strict ad platforms penalize clinical before/after photos.',
+        prescription: 'Replaced generic skincare tropes with a memorable tactile metaphor that proves smooth-skin texture visually in 3 seconds—instantly separating the brand from feed clutter.'
+      },
+      {
+        id: 'slot-6',
+        category: 'dtc',
+        number: '02',
+        title: 'One Line of Red — Wool Coat',
+        niche: 'Luxury Fashion Editorial',
+        stageTag: 'Stage 04 · High-Ticket Brand Taste',
+        runtime: '25s · 9:16',
+        videoSrc: 'coat-ad.mp4',
+        image: 'coat-poster.jpg',
+        hook: 'Monochrome runway stillness broken by a single flash of oxblood-red satin.',
+        bottleneck: 'Hard-sell promotional ads destroy perceived luxury and attract discount shoppers instead of high-ticket buyers.',
+        prescription: 'Locked a restrained, gallery-grade brand persona using tactile sound design and visual restraint to attract prestige-driven fashion buyers.'
+      },
+      {
+        id: 'slot-1',
+        category: 'app',
+        number: '03',
+        title: 'NİCA — "Forget You in 40 Seconds"',
+        niche: 'SaaS / Communication App',
+        stageTag: 'Stage 01 · Problem-Aware Hook',
+        runtime: '36s · 9:16',
+        videoSrc: 'nica-ad.mp4',
+        image: 'nica-poster.jpg',
+        hook: '"So… nice party, crazy weather?" — "I’ll forget you in forty seconds."',
+        bottleneck: 'Prospects ignore dry app-feature demos because they don’t feel the emotional cost of forgettable small talk.',
+        prescription: 'Led with an unfiltered social-anxiety tension hook mined from buyer forums, then bridged visually into the 15-minute daily transformation.'
+      },
+      {
+        id: 'slot-4',
+        category: 'solar',
+        number: '04',
+        title: 'SOLARİS — Rooftop-to-Room FPV',
+        niche: 'Solar & Smart Home',
+        stageTag: 'Stage 04 · Authority & Trust',
+        runtime: '12s · 9:16',
+        videoSrc: 'solar-fpv-ad.mp4',
+        image: 'solar-fpv-poster.jpg',
+        hook: 'Unbroken golden-hour glide from black solar rooftops straight through every sun-powered room.',
+        bottleneck: 'Homeowners distrust pushy, spammy solar lead-gen ads that all look like cheap stock templates.',
+        prescription: 'Elevated brand authority with an architectural, single-take visual story that positions the installer as the premium market leader.'
+      },
+      {
+        id: 'slot-3',
+        category: 'app',
+        number: '05',
+        title: 'The Sleep Hijack (Sofa-Bed)',
+        niche: 'Furniture / Home Living',
+        stageTag: 'Stage 03 · Scaling Past Fatigue',
+        runtime: '25s · 9:16',
+        videoSrc: 'sofa-ad.mp4',
+        image: 'sofa-poster.jpg',
+        hook: '"Put the phone down. Five more seconds and I’m spoiling the ending."',
+        bottleneck: 'Standard showroom furniture spins failed to stop late-night mobile scrollers already numb to sofa ads.',
+        prescription: 'Targeted 1 AM binge-watchers directly with a playful fourth-wall interrupt tied to real buyer reviews about stiff couches.'
+      },
+      {
+        id: 'slot-5',
+        category: 'solar',
+        number: '06',
+        title: 'Solar Bill-Shock ($412 → $41)',
+        niche: 'Local Service Lead-Gen',
+        stageTag: 'Stage 02 · High-Intent Conversion Traffic',
+        runtime: '25s · 9:16',
+        videoSrc: 'solar-ugc-ad.mp4',
+        image: 'solar-ugc-poster.jpg',
+        hook: '"$412 for one month?! … This is my bill after going solar: $41."',
+        bottleneck: 'Broad solar ads attracted curious renters instead of qualified homeowners frustrated by summer electric bills.',
+        prescription: 'Used real homeowner bill-shock phrasing in the first 2 seconds so the creative itself filters in high-intent homeowners ready for a quote.'
+      },
+      {
+        id: 'slot-7',
+        category: 'dtc',
+        number: '07',
+        title: 'Obsidian Elixir — Scarab Editorial',
+        niche: 'Luxury Skincare / Fragrance',
+        stageTag: 'Stage 04 · Proprietary Brand World',
+        runtime: '21s · 9:16',
+        videoSrc: 'elixir-editorial-ad.mp4',
+        image: 'elixir-editorial-poster.jpg',
+        hook: 'Iridescent scarab, monochrome slit-light, and dark water ripples—zero dialogue.',
+        bottleneck: 'Luxury beauty buyers immediately tune out loud voiceover ads and generic talking-head pitches.',
+        prescription: 'Built an unmistakable, mute-friendly sensory brand world designed to stop affluent beauty buyers on pure visual authority.'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let selectedStageKey = 'early';
+    const agencyEmail = 'frameleadmedia@gmail.com';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function updateStageDiagnosis(stageKey) {
+      selectedStageKey = stageKey;
+      const d = STAGE_DIAGNOSES[stageKey] || STAGE_DIAGNOSES.early;
+      document.getElementById('diagAwareness').textContent = d.awareness;
+      document.getElementById('diagAwarenessDesc').textContent = d.awarenessDesc;
+      document.getElementById('diagBottleneck').textContent = d.bottleneck;
+      document.getElementById('diagBottleneckDesc').textContent = d.bottleneckDesc;
+      document.getElementById('diagPrescription').textContent = d.prescription;
+      document.getElementById('diagPrescriptionDesc').textContent = d.prescriptionDesc;
+
+      document.querySelectorAll('.stage-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-stage') === stageKey);
+      });
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      const filtered = PORTFOLIO_SLOTS.filter(s => activeFilter === 'all' ? true : s.category === activeFilter);
+
+      grid.innerHTML = filtered.map(slot => `
+        <article data-open-slot="${slot.id}" class="tilt-card group cursor-pointer rounded-2xl overflow-hidden card-surface flex flex-col interactive">
+          <div class="relative ratio-9-16 bg-black overflow-hidden">
+            <video src="${slot.videoSrc}" poster="${slot.image}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07090C] via-transparent to-black/30 pointer-events-none"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-black/75 border border-white/15 text-[10px] font-semibold text-zinc-200">${slot.runtime}</span>
+              <span class="px-2.5 py-1 rounded-full border text-[10px] font-bold backdrop-blur-sm bg-teal-500/20 text-teal-300 border-teal-400/40">CASE PROOF ●</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <p class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">${slot.niche}</p>
+              <h3 class="text-lg font-display font-bold text-white leading-snug">${slot.title}</h3>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3 bg-[#090C10]">
+            <p class="text-xs text-zinc-300 italic leading-relaxed">${slot.hook}</p>
+            <div class="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs">
+              <span class="text-zinc-400 truncate pr-2">${slot.stageTag}</span>
+              <span class="text-teal-400 font-bold group-hover:translate-x-0.5 transition inline-flex items-center gap-1 shrink-0">
+                Diagnosis <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+      bindCardTilts();
+    }
+
+    function openSlotModal(slotId) {
+      const slot = PORTFOLIO_SLOTS.find(s => s.id === slotId);
+      if (!slot) return;
+      const body = document.getElementById('slotModalBody');
+
+      body.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-teal-400 font-bold">Case ${slot.number} · ${slot.niche}</span>
+            <h3 class="text-2xl font-display font-bold text-white mt-1">${slot.title}</h3>
+            <p class="text-xs text-amber-300 font-semibold mt-1">${slot.stageTag} · ${slot.runtime}</p>
+          </div>
+
+          <div class="grid sm:grid-cols-12 gap-5 items-start">
+            <div class="sm:col-span-5 rounded-2xl overflow-hidden border border-white/15 bg-black ratio-9-16 flex items-center justify-center">
+              <video src="${slot.videoSrc}" poster="${slot.image}" controls autoplay loop playsinline class="w-full h-full object-cover"></video>
+            </div>
+            <div class="sm:col-span-7 space-y-3.5">
+              <div class="p-4 rounded-xl bg-[#11161D] border border-white/10">
+                <p class="text-[11px] uppercase tracking-wider text-red-300 font-bold">Diagnosed Bottleneck</p>
+                <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">${slot.bottleneck}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#11161D]/70 border border-teal-500/25">
+                <p class="text-[11px] uppercase tracking-wider text-teal-400 font-bold">Creative Prescription &amp; Brand Taste</p>
+                <p class="text-xs text-zinc-200 mt-1.5 leading-relaxed">${slot.prescription}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">0–3s Conversion Hook</p>
+                <p class="text-xs text-white mt-1 italic leading-relaxed">${slot.hook}</p>
+              </div>
+              <div class="pt-1">
+                <button type="button" id="modalRequestSimilarBtn" class="btn-primary w-full py-3.5 px-5 rounded-xl text-sm inline-flex items-center justify-center gap-2 interactive">
+                  Diagnose My Business Like This
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <p class="text-[11px] text-zinc-400 text-center mt-2">Free business &amp; review audit · Delivered within 24 hours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('slotModal').classList.remove('hidden');
+      lucide.createIcons();
+
+      const reqBtn = document.getElementById('modalRequestSimilarBtn');
+      if (reqBtn) {
+        reqBtn.addEventListener('click', () => {
+          document.getElementById('slotModal').classList.add('hidden');
+          openIntakeModal();
+        });
+      }
+    }
+
+    function openIntakeModal() {
+      const stageSelect = document.getElementById('fStage');
+      if (stageSelect && STAGE_DIAGNOSES[selectedStageKey]) {
+        stageSelect.value = STAGE_DIAGNOSES[selectedStageKey].selectValue;
+      }
+      document.getElementById('intakeFormWrap').classList.remove('hidden');
+      document.getElementById('intakeSuccessWrap').classList.add('hidden');
+      document.getElementById('intakeModal').classList.remove('hidden');
+    }
+
+    function bindCardTilts() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = '';
+        };
+      });
+    }
+
+    function initFluidPointer() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      const glow = document.getElementById('pointerGlow');
+      const ring = document.getElementById('pointerRing');
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let glowX = mouseX, glowY = mouseY;
+      let ringX = mouseX, ringY = mouseY;
+      let started = false;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!started) {
+          started = true;
+          glow.style.opacity = '1';
+          ring.style.opacity = '1';
+        }
+        const overInteractive = Boolean(e.target.closest('a, button, input, select, label, .interactive'));
+        ring.classList.toggle('active', overInteractive);
+      });
+
+      function animatePointer() {
+        glowX += (mouseX - glowX) * 0.08;
+        glowY += (mouseY - glowY) * 0.08;
+        ringX += (mouseX - ringX) * 0.22;
+        ringY += (mouseY - ringY) * 0.22;
+        glow.style.transform = `translate3d(${glowX - 280}px, ${glowY - 280}px, 0)`;
+        ring.style.transform = `translate3d(${ringX - (ring.offsetWidth / 2)}px, ${ringY - (ring.offsetHeight / 2)}px, 0)`;
+        requestAnimationFrame(animatePointer);
+      }
+
+      const canvas = document.getElementById('flowCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const trail = [];
+      const MAX_TRAIL = 26;
+      const motes = Array.from({ length: 18 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -0.15 - Math.random() * 0.35,
+        teal: Math.random() > 0.42
+      }));
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      if (canvas) {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+      }
+
+      function drawFlow() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const m of motes) {
+          m.x += m.vx + (started ? (mouseX - window.innerWidth / 2) * 0.00018 : 0);
+          m.y += m.vy;
+          if (m.y < -10) { m.y = window.innerHeight + 10; m.x = Math.random() * window.innerWidth; }
+          if (m.x < -10) m.x = window.innerWidth + 10;
+          if (m.x > window.innerWidth + 10) m.x = -10;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = m.teal ? 'rgba(31, 178, 154, 0.28)' : 'rgba(212, 149, 83, 0.24)';
+          ctx.fill();
+        }
+        if (started) {
+          trail.unshift({ x: ringX, y: ringY });
+          if (trail.length > MAX_TRAIL) trail.pop();
+          if (trail.length > 2) {
+            for (let i = 0; i < trail.length - 1; i++) {
+              const p1 = trail[i];
+              const p2 = trail[i + 1];
+              const ratio = 1 - i / trail.length;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              const grad = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+              grad.addColorStop(0, `rgba(31, 178, 154, ${(ratio * 0.34).toFixed(3)})`);
+              grad.addColorStop(1, `rgba(212, 149, 83, ${(ratio * 0.18).toFixed(3)})`);
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = Math.max(0.8, ratio * 4.5);
+              ctx.lineCap = 'round';
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawFlow);
+      }
+
+      requestAnimationFrame(animatePointer);
+      if (ctx) requestAnimationFrame(drawFlow);
+    }
+
+    function initScrollReveals() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.02 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 1.15) el.classList.add('visible');
+        });
+      }, 250);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Diagnosis brief copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Diagnosis brief copied!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStageDiagnosis('early');
+      renderPortfolio();
+      initFluidPointer();
+      initScrollReveals();
+      lucide.createIcons();
+
+      // Hero sound toggle
+      const heroVideo = document.getElementById('heroLoopVideo');
+      const heroMuteBtn = document.getElementById('heroMuteBtn');
+      heroMuteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        heroVideo.muted = !heroVideo.muted;
+        heroMuteBtn.innerHTML = heroVideo.muted
+          ? '<i data-lucide="volume-x" class="w-3.5 h-3.5"></i>'
+          : '<i data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-300"></i>';
+        lucide.createIcons();
+      });
+
+      // Stage Predictor tabs
+      document.querySelectorAll('.stage-tab').forEach(tab => {
+        tab.addEventListener('click', () => updateStageDiagnosis(tab.getAttribute('data-stage')));
+      });
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      // Open intake modal
+      document.querySelectorAll('[data-open-intake]').forEach(btn => {
+        btn.addEventListener('click', openIntakeModal);
+      });
+      document.getElementById('closeIntakeBtn').addEventListener('click', () => document.getElementById('intakeModal').classList.add('hidden'));
+
+      // Portfolio filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-teal-500', 'text-zinc-950', 'font-bold');
+            b.classList.add('text-zinc-300', 'font-semibold');
+          });
+          btn.classList.add('bg-teal-500', 'text-zinc-950', 'font-bold');
+          btn.classList.remove('text-zinc-300', 'font-semibold');
+          renderPortfolio();
+        });
+      });
+
+      // Slot modal delegation
+      document.body.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-slot]');
+        if (trigger) openSlotModal(trigger.getAttribute('data-open-slot'));
+      });
+      const closeSlotModal = () => {
+        const m = document.getElementById('slotModal');
+        m.querySelectorAll('video').forEach(v => v.pause());
+        m.classList.add('hidden');
+      };
+      document.getElementById('closeSlotBtn').addEventListener('click', closeSlotModal);
+
+      ['intakeModal', 'slotModal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => {
+          if (e.target === el) {
+            el.querySelectorAll('video').forEach(v => v.pause());
+            el.classList.add('hidden');
+          }
+        });
+      });
+
+      // FAQ toggles
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
+      });
+
+      // Intake submit
+      document.getElementById('intakeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const company = document.getElementById('fCompany').value.trim();
+        const stage = document.getElementById('fStage').value;
+        const bottleneck = document.getElementById('fBottleneck').value.trim();
+        const url = document.getElementById('fUrl').value.trim();
+        const email = document.getElementById('fEmail').value.trim();
+
+        const brief = `FREE CONVERSION DIAGNOSIS REQUEST — FRAMELEAD MEDIA\nCompany: ${company}\nBusiness Stage: ${stage}\nPrimary Bottleneck: ${bottleneck}\nWebsite / Social / Reviews: ${url}\nClient Email: ${email}`;
+        document.getElementById('briefPreview').textContent = brief;
+        document.getElementById('mailtoBriefBtn').href =
+          `mailto:${encodeURIComponent(agencyEmail)}?subject=${encodeURIComponent('Free Conversion Diagnosis — ' + company)}&body=${encodeURIComponent(brief)}`;
+
+        document.getElementById('intakeFormWrap').classList.add('hidden');
+        document.getElementById('intakeSuccessWrap').classList.remove('hidden');
+        document.getElementById('copyBriefBtn').onclick = () => copyTextSafe(brief);
+      });
+    });
+  </script>
+</body>
+</html>
